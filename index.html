@@ -1,0 +1,486 @@
+<!doctype html>
+<html lang="en" data-type="software" data-radius="soft" data-buttons="tonal" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chenji: an M-PESA money app for Kenya</title>
+<meta name="description" content="Chenji reads M-PESA, bank and savings SMS on your Android phone and sorts your spending. No account, no cloud. Free download.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Chenji: an M-PESA money app for Kenya">
+<meta property="og:description" content="Sorts every shilling from your M-PESA, bank and savings SMS, on your phone. Free for Android.">
+<meta property="og:image" content="share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#141414">
+<!-- <link rel="canonical" href="https://fanueladino.github.io/chenji-site/"> -->
+<meta name="site-kind" content="software">
+<meta name="page-type" content="software">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<link rel="stylesheet" href="assets/icons/icon.css">
+<style>
+:root {
+  --p-bg: #141414; --p-surface: #262626; --p-ink: #f2f2f0; --p-muted: #a3a3a3;
+  --p-accent: #b4f077; --p-accent-ink: #141414; --p-action: #b4f077; --p-action-ink: #141414;
+  --p-inv-bg: #f2f2f0; --p-inv-surface: #e0e0de; --p-inv-ink: #141414; --p-inv-muted: #5f5f5e;
+  --p-inv-accent: #141414; --p-inv-accent-ink: #f2f2f0; --p-inv-action: #141414; --p-inv-action-ink: #f2f2f0;
+  /* the client's own app face (Chenji's UI is set in Plus Jakarta Sans), in place of the dealt Geist */
+  --font-display: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-text: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 500;
+  --display-tracking: -0.035em;
+  --display-tracking-xl: -0.045em;
+}
+</style>
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script src="assets/backgrounds/backgrounds.js"></script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="assets/moments/moments.js">
+<link rel="modulepreload" href="assets/moments/lib.js">
+<link rel="modulepreload" href="assets/moments/line-carries-colour/moment.js">
+<style>
+  /* Chenji's own screens, drawn in HTML (the app blocks screenshots). Colours are the app's. */
+  :root { --c-coral: #e0533d; --c-teal: #469b88; --c-yellow: #eed868; --c-blue: #377cc8; --c-lime: #b4f077; --c-card: #262626; }
+  .logo-svg { width: 24px; height: 24px; flex: none; }
+  .nav__logo { display: inline-flex; align-items: center; gap: 10px; }
+  .device { --pad: 14px; background: #0b0b0b; border: 1px solid #2f2f2f; border-radius: 28px; padding: 8px; box-shadow: 0 24px 48px rgb(0 0 0 / .35); }
+  .device__screen { background: #141414; border-radius: 21px; height: 100%; overflow: hidden; padding: var(--pad); display: flex; flex-direction: column; gap: 10px; color: #f2f2f0; font: 500 13px/1.35 var(--font-text); }
+  .scr-top { display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: #a3a3a3; }
+  .scr-lock { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; color: var(--c-lime); }
+  .scr-title { font-size: 18px; font-weight: 600; letter-spacing: -.01em; }
+  .scr-big { font-size: 28px; font-weight: 600; letter-spacing: -.02em; line-height: 1.1; }
+  .scr-muted { color: #bdbdbb; font-size: 13px; }
+  .scr-card { background: var(--c-card); border-radius: 14px; padding: 12px; display: grid; gap: 8px; }
+  .scr-card--lime { background: var(--c-lime); color: #141414; }
+  .scr-card--lime .scr-muted { color: #2f3a24; }
+  .jar { display: grid; grid-template-columns: 1fr auto; gap: 4px 8px; align-items: center; font-size: 13px; }
+  .jar i { grid-column: 1 / -1; height: 6px; border-radius: 6px; background: #3a3a3a; overflow: hidden; display: block; }
+  .jar i b { display: block; height: 100%; border-radius: inherit; }
+  .row { display: grid; grid-template-columns: 30px 1fr auto; gap: 10px; align-items: center; font-size: 13px; }
+  .row .dot { width: 30px; height: 30px; border-radius: 10px; }
+  .row small { display: block; color: #bdbdbb; font-size: 13px; font-weight: 400; }
+  .chip { display: inline-flex; align-items: center; height: 30px; padding: 0 12px; border-radius: var(--r-btn); background: #333; font-size: 13px; }
+  .chip--on { background: var(--c-lime); color: #141414; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .sheet { background: #1f1f1f; border: 1px solid #3a3a3a; border-radius: 18px; padding: 16px; display: grid; gap: 12px; color: #f2f2f0; font: 500 13px/1.4 var(--font-text); box-shadow: 0 24px 48px rgb(0 0 0 / .4); }
+  .sheet__q { font-size: 17px; font-weight: 600; }
+  .sms { background: #2b2b2b; border-radius: 14px 14px 14px 4px; padding: 10px 12px; font: 400 13px/1.45 var(--font-text); color: #e6e6e4; }
+  .flag { display: grid; grid-template-columns: 18px 1fr; gap: 8px; font-size: 13px; }
+  .flag::before { content: "!"; width: 18px; height: 18px; border-radius: 50%; background: var(--c-coral); color: #141414; display: grid; place-items: center; font-weight: 600; font-size: 13px; }
+  .cal { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; text-align: center; font-size: 13px; }
+  .cal span { padding: 6px 0; border-radius: 8px; background: #262626; }
+  .cal .pay { background: var(--c-lime); color: #141414; font-weight: 600; }
+  .cal .bill { background: var(--c-coral); color: #141414; }
+  .cal .hd { background: none; color: #a3a3a3; }
+
+  /* the hero collage: three sets of Chenji's screens */
+  .ly-collage .ly-piece { background: none; border: 0; box-shadow: none; overflow: visible; }
+  .ly-collage .ly-piece > .device { height: 100%; }
+  @media (max-width: 1023px) { .ly-collage .ly-piece--side { display: none; } .ly-collage .ly-piece--main { left: 0 !important; width: 100% !important; top: 0 !important; height: 100% !important; } .ly-collage .ly-piece--main > * { max-width: 320px; margin-inline: auto; } }
+
+  /* feature panels: one phone or sheet rising from the panel */
+  #how .panel { --p-h: 300px; } @media (min-width: 1024px) and (max-height: 820px) { #how .panel { --p-h: 220px; } } #features .panel { --p-h: 36svh; }
+  @media (min-width: 640px) and (max-width: 1023px) { #how { --h: 2 } #how .panel, #features .panel { --p-h: 300px; } }
+  #more .panel { --p-h: 240px; }
+  .panel { position: relative; overflow: hidden; }
+  .rise { position: absolute; left: 50%; transform: translateX(-50%); top: 40px; width: min(320px, calc(100% - 48px)); }
+  #more .rise { top: 28px; width: calc(100% - 32px); }
+  @media (max-width: 639px) { #how .panel { --p-h: 260px; } #features .panel { --p-h: 180px; } #privacy .facts-list { display: none; } }
+
+  /* split frames: a whole phone cut by the frame's foot */
+  .frame--split { position: relative; overflow: hidden; }
+  .frame--split .rise { top: 48px; width: min(340px, calc(100% - 48px)); }
+  .frame--split .rise .device { height: 620px; }
+  .facts-list { list-style: none; margin: var(--s-5) 0 0; padding: 0; display: grid; gap: var(--s-3); }
+  .facts-list li { padding-bottom: var(--s-3); border-bottom: 1px solid var(--line); }
+
+  .facts-list--named li { display: grid; gap: 4px; }
+  .facts-list--named strong { font-weight: 500; font-size: var(--t-lead); }
+  .panel--stack { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 16px; padding: 32px; min-height: 560px; } .panel--stack > .sheet { align-content: start; }
+  @media (max-width: 639px) { .panel--stack { grid-template-columns: 1fr; grid-template-rows: auto; min-height: 0; padding: 16px; } .panel--stack > :nth-child(n+2) { display: none; } #more .facts-list--named li:nth-child(n+3) span { display: none; } }
+  .soon { max-width: 360px; justify-items: start; }
+  .app.ui { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); margin-top: var(--s-7); background: #141414; border: 1px solid #333; border-radius: 20px; overflow: hidden; }
+  .app > .app__pane { position: relative; min-width: 0; min-height: 0; overflow: hidden; }
+  .app > .app__pane + .app__pane { border-left: 1px solid #333; }
+  .app > .app__pane::after { content: ""; position: absolute; inset: auto 0 0 0; height: 64px; background: linear-gradient(transparent, #141414); pointer-events: none; }
+  .app-screen { border-radius: 0; padding: 24px; gap: 14px; font-size: 14px; }
+  .app-screen .row { font-size: 14px; }
+  .row--on { background: #262626; margin-inline: -8px; padding: 6px 8px; border-radius: 12px; }
+  @media (max-width: 1023px) {
+    .app.ui { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
+    .app > .app__pane--list { max-height: 252px; }
+    .app > .app__pane--list::after { display: none; }
+    .app > .app__pane + .app__pane { border-left: 0; border-top: 1px solid #333; }
+  }
+  @media (max-width: 639px) {
+    .app.ui { grid-template-rows: minmax(0, 1fr); }
+    .app > .app__pane--list { display: none; }
+    .app > .app__pane + .app__pane { border-top: 0; }
+  }
+  .legal-links { display: flex; flex-wrap: wrap; gap: var(--s-4) var(--s-6); }
+  .device--tall { height: 560px; } #features .device__screen { gap: 12px; }
+  .card--open > .panel.panel--device, .card--open > .panel, .frame--split, .panel--stack { background: radial-gradient(120% 90% at 50% 0%, rgb(180 240 119 / .13), transparent 62%), #1c1c1c; border: 1px solid #2a2a2a; }
+  .hero__cta--note { flex-direction: column; align-items: stretch; gap: var(--s-3); }
+</style>
+</head>
+<body>
+<!-- type: software (site-kind software: a fintech Android app)
+     deal: hero triptych, nav-centre, close-type, footer-columns, rhythm space, buttons tonal, mark ring (replaced by the client's own logo: the lime C ring and coin)
+     palette: the client's own (start.mjs brand: the app's #141414 ground, #262626 cards, #b4f077 lime); type dealt geist, set in the app's own Plus Jakarta Sans
+     effect: none; moment: line-carries-colour on #privacy -->
+
+<header class="nav nav--centre">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="nav__logo" href="#top"><svg class="logo-svg" viewBox="0 0 108 108" aria-hidden="true"><path d="M65,34.95A22,22 0,1 0,69.56 69.56" fill="none" stroke="#b4f077" stroke-width="9" stroke-linecap="round"/><circle cx="73.94" cy="44.7" r="5" fill="#b4f077"/></svg>Chenji</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item">
+        <a class="nav__link" href="#features">Features <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav__menu">
+          <div class="wrap grid">
+            <div class="menu-col span-3">
+              <p class="t-label">Your money</p>
+              <a href="#features">Sorting<span>Every SMS into a category</span></a>
+              <a href="#features">Savings<span>M-Shwari, Ziidi, bank plans</span></a>
+              <a href="#features">Calendar<span>Payday and bills on one month</span></a>
+            </div>
+            <div class="menu-col span-3">
+              <p class="t-label">Staying safe</p>
+              <a href="#scams">Fake SMS check<span>Warning signs in one tap</span></a>
+              <a href="#privacy">Privacy<span>Everything stays on the phone</span></a>
+            </div>
+            <a class="menu-card span-3 start-10" href="#kenya">
+              <div class="panel" style="--p-h: 140px"><div class="rise" style="top:20px"><div class="scr-card"><div class="row"><span class="dot" style="background:var(--c-yellow)"></span><span>Matatu fare<small>Pochi la Biashara</small></span><span>Ksh 80</span></div></div></div></div>
+              <span class="t-card">Made for Kenya</span>
+              <span class="t-small muted">Fuliza, chama, matatu fare</span>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="nav__item"><a class="nav__link" href="#how">How it works</a></div>
+      <div class="nav__item"><a class="nav__link" href="#privacy">Privacy</a></div>
+      <div class="nav__item"><a class="nav__link" href="#questions">Questions</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="https://github.com/fanueladino/chenji-site/releases/latest/download/chenji.apk">Download Chenji</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero hero--triptych" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text grid hero__grid">
+      <div class="span-3">
+        <h1 id="hero-h">An M-PESA money app for Kenya</h1>
+        <p class="hero__lead">Chenji reads your M-PESA, bank and savings SMS and sorts every shilling: food, fare, rent, family. Nothing leaves your phone.</p>
+      </div>
+      <div class="ly-collage span-6 start-4" role="img" aria-label="Chenji's Home screen with money safe to spend today, its Savings tab, and the pop-up that asks what a payment was for">
+        <div class="ly-collage__set is-on">
+          <div class="ly-piece ly-piece--main" style="left: 6%; top: 4%; width: 46%; height: 92%">
+            <div class="device"><div class="device__screen">
+              <div class="scr-top"><span>Habari</span><span class="scr-lock">&#128274; On this phone only</span></div>
+              <div class="scr-card scr-card--lime"><span class="scr-muted">Safe to spend today</span><span class="scr-big">Ksh 1,150</span><span class="scr-muted">9 days to payday</span></div>
+              <div class="scr-card">
+                <div class="jar"><span>Food</span><span>Ksh 4,320</span><i><b style="width:62%;background:var(--c-coral)"></b></i></div>
+                <div class="jar"><span>Fare</span><span>Ksh 2,140</span><i><b style="width:48%;background:var(--c-yellow)"></b></i></div>
+                <div class="jar"><span>Family</span><span>Ksh 3,000</span><i><b style="width:75%;background:var(--c-teal)"></b></i></div>
+                <div class="jar"><span>Airtime &amp; data</span><span>Ksh 650</span><i><b style="width:30%;background:var(--c-blue)"></b></i></div>
+              </div>
+              <div class="scr-card"><span class="scr-muted">Fuliza this month</span><div class="jar"><span>Ksh 1,200 owed</span><span>Ksh 36 fees</span><i><b style="width:40%;background:var(--c-coral)"></b></i></div></div>
+              <div class="scr-card"><div class="row"><span class="dot" style="background:var(--c-blue)"></span><span>KPLC tokens<small>Due in 3 days</small></span><span>Ksh 1,500</span></div></div>
+              <div class="scr-card"><div class="row"><span class="dot" style="background:var(--c-teal)"></span><span>Rent<small>Due on the 1st</small></span><span>Ksh 15,000</span></div></div>
+            </div></div>
+          </div>
+          <div class="ly-piece ly-piece--side" style="left: 50%; top: 52%; width: 46%">
+            <div class="sheet">
+              <span class="sheet__q">What was this?</span>
+              <span class="scr-muted">Ksh 350 to Kibanda Cafe, 1:12 pm</span>
+              <div class="chips"><span class="chip chip--on">Eating out</span><span class="chip">Groceries</span><span class="chip">Family</span><span class="chip">Other</span></div>
+              <span class="scr-muted">&#9745; Always for this payee</span>
+            </div>
+          </div>
+        </div>
+        <div class="ly-collage__set" aria-hidden="true">
+          <div class="ly-piece ly-piece--main" style="left: 50%; top: 4%; width: 46%; height: 92%">
+            <div class="device"><div class="device__screen">
+              <div class="scr-title">Savings</div>
+              <div class="scr-card scr-card--lime"><span class="scr-muted">Saved in all plans</span><span class="scr-big">Ksh 68,400</span></div>
+              <div class="scr-card"><div class="row"><span class="dot" style="background:var(--c-teal)"></span><span>M-Shwari<small>Ksh 2,000 a month</small></span><span>Ksh 14,200</span></div></div>
+              <div class="scr-card"><div class="row"><span class="dot" style="background:var(--c-yellow)"></span><span>Lock Savings<small>Unlocks 30 June</small></span><span>Ksh 20,000</span></div></div>
+              <div class="scr-card"><div class="row"><span class="dot" style="background:var(--c-blue)"></span><span>Ziidi<small>Save as you spend</small></span><span>Ksh 9,700</span></div></div>
+              <div class="scr-card"><div class="row"><span class="dot" style="background:var(--c-coral)"></span><span>Bank goal<small>School fees</small></span><span>Ksh 24,500</span></div></div>
+            </div></div>
+          </div>
+          <div class="ly-piece ly-piece--side" style="left: 4%; top: 10%; width: 44%">
+            <div class="sheet">
+              <span class="sheet__q">Monthly check-in</span>
+              <span class="scr-muted">How much is in your chama now?</span>
+              <span class="scr-big">Ksh 12,000</span>
+              <div class="chips"><span class="chip chip--on">Save</span><span class="chip">Same as last month</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="ly-collage__set" aria-hidden="true">
+          <div class="ly-piece ly-piece--main" style="left: 4%; top: 6%; width: 50%">
+            <div class="sheet">
+              <span class="sheet__q">Is this message real?</span>
+              <div class="sms">Confirmed. You have received Ksh 4,800. Please send it back, it was a mistake.</div>
+              <div class="flag">Sent from a phone number, not from M-PESA</div>
+              <div class="flag">No new balance in the message</div>
+              <div class="flag">Asks you to send money back</div>
+            </div>
+          </div>
+          <div class="ly-piece ly-piece--side" style="left: 46%; top: 52%; width: 50%">
+            <div class="sheet">
+              <span class="sheet__q">December</span>
+              <div class="cal"><span class="hd">M</span><span class="hd">T</span><span class="hd">W</span><span class="hd">T</span><span class="hd">F</span><span class="hd">S</span><span class="hd">S</span><span>21</span><span>22</span><span class="bill">23</span><span>24</span><span class="pay">25</span><span>26</span><span>27</span></div>
+              <span class="scr-muted">Payday on the 25th. Rent due on the 1st.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="span-3 start-10 hero__cta hero__cta--note"><a class="btn btn--primary" href="https://github.com/fanueladino/chenji-site/releases/latest/download/chenji.apk">Download Chenji</a><p class="t-small muted">Free · Android 8 or newer · Early version</p></div>
+    </div></div>
+  </section>
+
+  <section class="section" id="how" aria-labelledby="how-h" style="--hm: 2">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="how-h">How Chenji sorts your money in 3 steps</h2>
+        <p>Most days you do nothing. Chenji only asks when it can't tell.</p>
+      </div>
+      <div class="grid">
+        <article class="card card--row card--open span-4">
+          <span class="step-num">1</span>
+          <h3>Reads each M-PESA and bank SMS</h3>
+          <p>M-PESA, bank, SACCO and insurer messages. Other texts are skipped.</p>
+          <div class="panel panel--device"><div class="rise" role="img" aria-label="An M-PESA message for a matatu fare"><div class="sms">TST4K9PQ2 Confirmed. Ksh 80.00 paid to MATATU SACCO. New M-PESA balance is Ksh 2,410.00.</div></div></div>
+        </article>
+        <article class="card card--row card--open span-4">
+          <span class="step-num">2</span>
+          <h3>Sorts each M-PESA payment by category</h3>
+          <p>Food, fare, rent, family and more, using the payee, the amount and the time.</p>
+          <div class="panel panel--device"><div class="rise" role="img" aria-label="The fare filed under Transport"><div class="scr-card"><div class="row"><span class="dot" style="background:var(--c-yellow)"></span><span>Matatu SACCO<small>Transport</small></span><span>Ksh 80</span></div><span class="scr-muted">Why? You paid this till on 12 weekday mornings.</span></div></div></div>
+        </article>
+        <article class="card card--row card--open span-4">
+          <span class="step-num">3</span>
+          <h3>One “What was this?” question per payee</h3>
+          <p>Not sure? A small pop-up asks. Tap once and Chenji files that payee for good.</p>
+          <div class="panel panel--device"><div class="rise" role="img" aria-label="The question: always put this payee under Eating out?"><div class="sheet"><span class="sheet__q">Always put Kibanda Cafe under Eating out?</span><div class="chips"><span class="chip chip--on">Always</span><span class="chip">Just this time</span></div></div></div></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section g2" id="features" aria-labelledby="features-h">
+    <div class="wrap">
+      <div class="group">
+        <div class="section-head">
+          <h2 id="features-h">Your whole month in one app. <span class="muted">Spending, savings and bills, from the SMS you already get.</span></h2>
+        </div>
+        <div class="grid">
+          <article class="card card--row card--open span-6">
+            <h3>Names the real shop behind a bank paybill</h3>
+            <p>When your bank's SMS names the shop, Chenji files the payment there.</p>
+            <div class="panel panel--device"><div class="rise" role="img" aria-label="Bank payments shown by the real shop: Naivas and Quickmart under Groceries"><div class="device device--tall"><div class="device__screen"><div class="scr-title">Groceries</div><span class="scr-muted">This week · Ksh 3,305</span><div class="scr-card"><div class="row"><span class="dot" style="background:var(--c-coral)"></span><span>Naivas<small>Paid through your bank's paybill</small></span><span>Ksh 2,365</span></div></div><div class="scr-card"><div class="row"><span class="dot" style="background:var(--c-teal)"></span><span>Quickmart<small>Card payment, from the bank SMS</small></span><span>Ksh 940</span></div></div><div class="scr-card"><span class="scr-muted">Why Naivas?</span><span>Your bank's SMS named the shop, so this is not filed under the bank.</span></div><div class="scr-card"><div class="row"><span class="dot" style="background:var(--c-yellow)"></span><span>Mama mboga<small>Buy Goods till</small></span><span>Ksh 200</span></div></div></div></div></div></div>
+          </article>
+          <article class="card card--row card--open span-6">
+            <h3>An Overview tab for the month</h3>
+            <p>Money in, money out and what is left, with each category in its own colour.</p>
+            <div class="panel panel--device"><div class="rise" role="img" aria-label="The Overview: Ksh 62,000 in, Ksh 48,730 out, split by category"><div class="device device--tall"><div class="device__screen"><div class="scr-title">Overview</div><span class="scr-muted">November</span><div class="scr-card scr-card--lime"><span class="scr-muted">Left this month</span><span class="scr-big">Ksh 13,270</span></div><div class="scr-card"><div class="row" style="grid-template-columns:1fr auto"><span>Money in</span><span>Ksh 62,000</span></div><div class="row" style="grid-template-columns:1fr auto"><span>Money out</span><span>Ksh 48,730</span></div><div style="display:flex;height:10px;border-radius:6px;overflow:hidden"><b style="flex:30;background:var(--c-blue)"></b><b style="flex:22;background:var(--c-coral)"></b><b style="flex:14;background:var(--c-yellow)"></b><b style="flex:18;background:var(--c-teal)"></b><b style="flex:16;background:var(--c-lime)"></b></div></div><div class="scr-card"><div class="jar"><span>Rent</span><span>Ksh 15,000</span></div><div class="jar"><span>Food</span><span>Ksh 10,700</span></div><div class="jar"><span>Family</span><span>Ksh 8,800</span></div><div class="jar"><span>Fare</span><span>Ksh 6,900</span></div></div></div></div></div></div>
+          </article>
+        </div>
+      </div>
+      <div class="grid">
+          <article class="card card--row card--open span-6">
+            <h3>A Savings tab for every plan</h3>
+            <p>M-Shwari, Lock Savings, Ziidi, bank goals and insurer plans, with a check-in after payday.</p>
+            <div class="panel panel--device"><div class="rise" role="img" aria-label="Lock Savings at two thirds of Ksh 30,000, M-Shwari and an insurer plan"><div class="device device--tall"><div class="device__screen"><div class="scr-title">Savings</div><div class="scr-card"><div class="row"><span class="dot" style="background:var(--c-yellow)"></span><span>Lock Savings<small>Unlocks 30 June</small></span><span>Ksh 20,000</span></div><div class="jar"><span class="scr-muted">Two thirds of Ksh 30,000</span><span></span><i><b style="width:66%;background:var(--c-lime)"></b></i></div></div><div class="scr-card"><div class="row"><span class="dot" style="background:var(--c-teal)"></span><span>M-Shwari<small>Ksh 2,000 a month</small></span><span>Ksh 14,200</span></div></div><div class="scr-card"><div class="row"><span class="dot" style="background:var(--c-blue)"></span><span>Insurer savings plan<small>Ksh 1,500 a month</small></span><span>Ksh 18,000</span></div></div><div class="scr-card"><span class="scr-muted">Check-in, the day after payday</span><span>How much is in your chama now?</span></div></div></div></div></div>
+          </article>
+          <article class="card card--row card--open span-6">
+            <h3>A money calendar with payday planner</h3>
+            <p>The calendar shows payday, rent and bills, so you see the tight week coming.</p>
+            <div class="panel panel--device"><div class="rise" role="img" aria-label="A calendar with payday on the 25th and a bill on the 23rd"><div class="device device--tall"><div class="device__screen"><div class="scr-title">December</div><div class="cal"><span class="hd">M</span><span class="hd">T</span><span class="hd">W</span><span class="hd">T</span><span class="hd">F</span><span class="hd">S</span><span class="hd">S</span><span>14</span><span>15</span><span>16</span><span>17</span><span>18</span><span>19</span><span>20</span><span>21</span><span>22</span><span class="bill">23</span><span>24</span><span class="pay">25</span><span>26</span><span>27</span></div><div class="scr-card scr-card--lime"><span class="scr-muted">Until payday</span><span class="scr-big">Ksh 1,150 a day</span></div><div class="scr-card"><div class="row"><span class="dot" style="background:var(--c-coral)"></span><span>WiFi<small>Due on the 23rd</small></span><span>Ksh 2,999</span></div></div><div class="scr-card"><div class="row"><span class="dot" style="background:var(--c-blue)"></span><span>Rent<small>Due on the 1st</small></span><span>Ksh 15,000</span></div></div></div></div></div></div>
+          </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="scams" aria-labelledby="scams-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-5 stack-4">
+          <h2 id="scams-h">Warns you about fake M-PESA messages</h2>
+          <p class="t-lead">A fake "you have received" SMS is still a common trick. Chenji spots one when it arrives, and you can paste any message into its checker.</p>
+          <ul class="facts-list">
+            <li>Checks who sent it and how it is written</li>
+            <li>Lists the warning signs in plain words</li>
+            <li>Never confirms a payment: check with M-PESA</li>
+          </ul>
+        </div>
+        <div class="frame frame--split span-6 start-7">
+          <div class="rise" role="img" aria-label="Chenji's checker showing three warning signs in a fake message"><div class="device"><div class="device__screen">
+            <div class="scr-title">Is this message real?</div>
+            <div class="sms">Confirmed. You have received Ksh 4,800. Please send it back, it was a mistake.</div>
+            <div class="scr-card" style="background:#3a201b"><span style="color:#f3a598;font-weight:600">Likely fake</span>
+              <div class="flag">Sent from a phone number, not from M-PESA</div>
+              <div class="flag">No transaction code or new balance</div>
+              <div class="flag">Asks you to send money back</div>
+            </div>
+            <span class="scr-muted">Open M-PESA and check your balance before you send anything.</span>
+            <span class="scr-muted">Checked before</span>
+            <div class="scr-card"><div class="row" style="grid-template-columns:1fr auto"><span>"Your account will be blocked"<small>2 days ago</small></span><span style="color:#f3a598">Fake</span></div></div>
+            <div class="scr-card"><div class="row" style="grid-template-columns:1fr auto"><span>M-PESA payment to a till<small>Last week</small></span><span style="color:var(--c-lime)">Looks real</span></div></div>
+          </div></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="more" aria-labelledby="more-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-5 stack-4">
+          <h2 id="more-h">Small things Chenji does for you</h2>
+          <ul class="facts-list facts-list--named">
+            <li><strong>Unusual-spending alerts</strong><span>Eating out at twice your usual by the 15th? You hear about it then.</span></li>
+            <li><strong>Monthly promises for family support</strong><span>Set what you send home each month and see what is left of it.</span></li>
+            <li><strong>App lock with PIN or fingerprint</strong><span>Screenshots are blocked, and the lock screen shows only "Chenji".</span></li>
+            <li><strong>Kiswahili read-aloud</strong><span>Tap the speaker and Chenji reads your week to you.</span></li>
+          </ul>
+        </div>
+        <div class="panel panel--device panel--stack span-6 start-7" role="img" aria-label="An unusual-spending alert, a family promise of Ksh 5,000 with Ksh 3,000 sent, and a weekly summary read aloud in Kiswahili">
+          <div class="sheet"><span class="scr-muted">This week</span><span>Eating out is at Ksh 3,900, twice your usual.</span></div>
+          <div class="sheet"><span>Mum, Ksh 5,000 a month</span><div class="jar"><span class="scr-muted">Ksh 3,000 sent</span><span></span><i><b style="width:60%;background:var(--c-teal)"></b></i></div></div>
+          <div class="sheet"><span>&#128264; Wiki hii umetumia Ksh 9,800.</span><span class="scr-muted">Chakula ndicho kikubwa zaidi.</span></div>
+          <div class="sheet" style="justify-items:center"><svg viewBox="0 0 108 108" width="40" height="40" aria-hidden="true"><path d="M65,34.95A22,22 0,1 0,69.56 69.56" fill="none" stroke="#b4f077" stroke-width="9" stroke-linecap="round"/><circle cx="73.94" cy="44.7" r="5" fill="#b4f077"/></svg><span>Enter your PIN</span><span style="letter-spacing:.4em">&#9679;&#9679;&#9675;&#9675;</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section ground-surface" id="privacy" aria-labelledby="privacy-h" data-moment="line-carries-colour" data-moment-opts='{"from": "base"}'>
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-5 stack-4">
+          <h2 id="privacy-h">Your money stays on your phone</h2>
+          <p class="t-lead">No account, no cloud, no ads. The maker of Chenji never sees your messages or your balances.</p>
+          <ul class="facts-list">
+            <li>Stored in Chenji's private space, encrypted with your screen lock</li>
+            <li>Export everything as a CSV, or delete it all in one tap</li>
+            <li>Extras, like the weekly business list, stay off until you turn them on</li>
+          </ul>
+          <p><a class="link" href="privacy.html">Read the privacy notice</a></p>
+        </div>
+        <div class="frame frame--split span-6 start-7">
+          <div class="rise" role="img" aria-label="Chenji's privacy settings: on this phone only, export my data, delete all my data"><div class="device"><div class="device__screen">
+            <div class="scr-title">Your data</div>
+            <div class="scr-card scr-card--lime"><span style="font-weight:600">&#128274; On this phone only</span><span class="scr-muted">No account. Nothing is sent.</span></div>
+            <div class="scr-card"><div class="row" style="grid-template-columns:1fr auto"><span>Weekly business list<small>Off</small></span><span class="chip">Off</span></div></div>
+            <div class="scr-card"><div class="row" style="grid-template-columns:1fr auto"><span>Export my data<small>CSV file</small></span><span>&rsaquo;</span></div></div>
+            <div class="scr-card"><div class="row" style="grid-template-columns:1fr auto"><span>App lock<small>PIN and fingerprint</small></span><span class="chip chip--on">On</span></div></div>
+            <div class="scr-card"><div class="row" style="grid-template-columns:1fr auto"><span>Screenshots<small>Blocked</small></span><span class="chip chip--on">On</span></div></div>
+            <div class="scr-card"><div class="row" style="grid-template-columns:1fr auto"><span style="color:#f3a598">Delete all my data</span><span>&rsaquo;</span></div></div>
+          </div></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="kenya" aria-labelledby="kenya-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <h2 class="span-5" id="kenya-h">Made for how Kenyans pay</h2>
+        <p class="span-6 start-7 muted">Uber paid by Send Money, matatus by Pochi, Fuliza on top. Chenji knows these, keeps chama and harambee apart, and counts money moved to Ziidi once, as savings.</p>
+      </div>
+      <div class="ui app fill" role="img" aria-label="Chenji's Activity list beside an open Fuliza fee, shown as about 1.5 chapatis">
+        <div class="app__pane app__pane--list"><div class="device__screen app-screen">
+          <div class="scr-title">Activity</div>
+          <span class="scr-muted">Today</span>
+          <div class="row"><span class="dot" style="background:var(--c-yellow)"></span><span>Matatu fare<small>Pochi la Biashara</small></span><span>Ksh 80</span></div>
+          <div class="row row--on"><span class="dot" style="background:var(--c-coral)"></span><span>Fuliza fee<small>Fees</small></span><span>Ksh 30</span></div>
+          <div class="row"><span class="dot" style="background:var(--c-lime)"></span><span>To Ziidi<small>Savings, not spending</small></span><span>Ksh 500</span></div>
+          <div class="row"><span class="dot" style="background:var(--c-coral)"></span><span>Kibanda Cafe<small>Eating out</small></span><span>Ksh 350</span></div>
+          <span class="scr-muted">Saturday</span>
+          <div class="row"><span class="dot" style="background:var(--c-teal)"></span><span>Chama<small>Monthly contribution</small></span><span>Ksh 2,000</span></div>
+          <div class="row"><span class="dot" style="background:var(--c-blue)"></span><span>Harambee<small>Giving</small></span><span>Ksh 1,000</span></div>
+          <div class="row"><span class="dot" style="background:var(--c-coral)"></span><span>Uber<small>Sent by Send Money</small></span><span>Ksh 420</span></div>
+          <div class="row"><span class="dot" style="background:var(--c-blue)"></span><span>Safaricom bundles<small>Airtime &amp; data</small></span><span>Ksh 250</span></div>
+        </div></div>
+        <div class="app__pane app__pane--open"><div class="device__screen app-screen">
+          <span class="scr-muted">Fuliza fee · Today, 8:42 am</span>
+          <span class="scr-big">Ksh 30</span>
+          <div class="scr-card scr-card--lime"><span style="font-weight:600">About 1.5 chapatis</span><span class="scr-muted">Fuliza fees this month: Ksh 96</span></div>
+          <div class="scr-card"><span class="scr-muted">Why is this under Fees?</span><span>Fuliza charged a fee on the Ksh 600 you drew for a matatu fare and lunch. The Ksh 600 itself is spending. Paying it back is a transfer, so it is not counted twice.</span></div>
+          <div class="scr-card"><div class="row" style="grid-template-columns:1fr auto"><span>Category<small>Fees</small></span><span class="chip">Change</span></div></div>
+          <div class="scr-card"><span class="scr-muted">Fuliza owed</span><div class="jar"><span>Ksh 1,200</span><span>Due in 14 days</span><i><b style="width:40%;background:var(--c-coral)"></b></i></div></div>
+        </div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="questions" aria-labelledby="questions-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-5 stack-4"><h2 id="questions-h">Questions about Chenji</h2>
+          <div class="sheet soon" role="img" aria-label="Chenji's icon: version 0.16.0 for Android, free"><svg viewBox="0 0 108 108" width="56" height="56" aria-hidden="true"><rect width="108" height="108" rx="24" fill="#262626"/><path d="M65,34.95A22,22 0,1 0,69.56 69.56" fill="none" stroke="#b4f077" stroke-width="9" stroke-linecap="round"/><circle cx="73.94" cy="44.7" r="5" fill="#b4f077"/></svg><span class="sheet__q">Chenji for Android</span><span class="scr-muted">Version 0.16.0 · Free · Early version</span></div></div>
+        <div class="faq span-6 start-7">
+          <div class="faq__item"><h3>How do I install Chenji?</h3><p>Tap Download on your phone and open the file. Chenji is not on the Play Store yet, so Android asks you to allow installs from your browser once.</p></div>
+          <div class="faq__item"><h3>Is Chenji finished?</h3><p>It works, but it is an early version and a lawyer has not reviewed it yet. Use it at your own risk and check figures against M-PESA or your bank.</p></div>
+          <div class="faq__item"><h3>Which phones will Chenji run on?</h3><p>Android 8 or newer. It needs permission to read SMS, which iPhones don't give to apps.</p></div>
+          <div class="faq__item"><h3>Is Chenji part of Safaricom or a bank?</h3><p>No. Chenji is independent and not affiliated with Safaricom, M-PESA or any bank.</p></div>
+          <div class="faq__item"><h3>Does Chenji read Airtel Money or T-Kash?</h3><p>Not yet. For now it reads M-PESA, bank, SACCO, insurer and savings SMS.</p></div>
+          <div class="faq__item"><h3>Will Chenji tell me where to invest?</h3><p>No. It shows where your money goes. It is not financial advice.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer closing" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--type">
+      <div class="section-head">
+        <h2 id="close-h">Download Chenji for Android</h2>
+        <p>Early version, free. Not yet reviewed by a lawyer. Use at your own risk, and always check figures against M-PESA or your bank.</p>
+      </div>
+      <a class="btn btn--primary btn--xl btn--wide" href="https://github.com/fanueladino/chenji-site/releases/latest/download/chenji.apk">Download Chenji<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-6 stack-4">
+          <a class="nav__logo" href="#top"><svg class="logo-svg" viewBox="0 0 108 108" aria-hidden="true"><path d="M65,34.95A22,22 0,1 0,69.56 69.56" fill="none" stroke="#b4f077" stroke-width="9" stroke-linecap="round"/><circle cx="73.94" cy="44.7" r="5" fill="#b4f077"/></svg>Chenji</a>
+          <p class="footer__lede">A money app for M-PESA users, made in Nairobi. Not affiliated with Safaricom, M-PESA or any bank. Not financial advice.</p>
+          <p><a class="link" href="https://github.com/fanueladino/chenji-site">See the source on GitHub</a></p>
+          <p><a class="link" href="https://buymeacoffee.com/fanueladino">Buy me a coffee</a> if Chenji helps you.</p>
+        </div>
+        <div class="span-2 start-9 footer__col"><h3>App</h3><ul><li><a href="#how">How it works</a></li><li><a href="#features">Features</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Trust</h3><ul><li><a href="#privacy">Privacy</a></li><li><a href="#scams">Fake SMS</a></li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 Chenji</span><span class="legal-links"><a href="privacy.html">Privacy notice</a><a href="terms.html">Terms of use</a></span>
+        <div class="socials"></div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<nav class="actionbar" aria-label="Quick actions">
+  <a class="btn btn--primary" href="https://github.com/fanueladino/chenji-site/releases/latest/download/chenji.apk">Download Chenji</a>
+</nav>
+
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
+</body>
+</html>

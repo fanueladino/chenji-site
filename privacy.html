@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en" data-type="software" data-radius="soft" data-buttons="tonal">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chenji privacy notice</title>
+<meta name="description" content="How Chenji handles your data: it reads money SMS on your phone and keeps everything there, under the Kenya Data Protection Act, 2019.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#141414">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400..600&display=swap" rel="stylesheet">
+<style>
+  :root { --bg: #141414; --surface: #262626; --ink: #f2f2f0; --muted: #a3a3a3; --lime: #b4f077; --line: #333; }
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body { background: var(--bg); color: var(--ink); font: 400 16px/1.7 "Plus Jakarta Sans", system-ui, sans-serif; }
+  .wrap { width: min(100% - 48px, 760px); margin-inline: auto; }
+  header { border-bottom: 1px solid var(--line); }
+  header .wrap { display: flex; align-items: center; justify-content: space-between; min-height: 72px; }
+  .logo { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font-weight: 600; font-size: 20px; min-height: 44px; }
+  .back { color: var(--ink); min-height: 44px; display: inline-flex; align-items: center; }
+  main { padding: 64px 0 96px; }
+  h1 { font-size: clamp(34px, 4vw, 48px); line-height: 1.1; letter-spacing: -.03em; font-weight: 500; margin: 0 0 12px; }
+  h2 { font-size: 22px; line-height: 1.3; font-weight: 600; margin: 48px 0 12px; }
+  p, li { max-width: 68ch; }
+  ul, ol { padding-left: 1.2em; }
+  li { margin-bottom: 8px; }
+  a { color: var(--lime); }
+  a:focus-visible { outline: 2px solid var(--lime); outline-offset: 2px; }
+  .legal-table { overflow-x: auto; margin: 16px 0; }
+  table { border-collapse: collapse; width: 100%; font-size: 15px; }
+  th, td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+  th { color: var(--muted); font-weight: 500; }
+  footer { border-top: 1px solid var(--line); padding: 24px 0 48px; color: var(--muted); font-size: 14px; }
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="logo" href="index.html"><svg width="24" height="24" viewBox="0 0 108 108" aria-hidden="true"><path d="M65,34.95A22,22 0,1 0,69.56 69.56" fill="none" stroke="#b4f077" stroke-width="9" stroke-linecap="round"/><circle cx="73.94" cy="44.7" r="5" fill="#b4f077"/></svg>Chenji</a>
+  <a class="back" href="index.html">Back to Chenji</a>
+</div></header>
+<main><div class="wrap">
+<h1>Chenji privacy notice</h1>
+<p>Version 1 · 28 November 2026 · Written for the Kenya Data Protection Act, 2019 and the Data Protection (General) Regulations, 2021.</p>
+<h2>In short</h2>
+<p>Chenji reads your M-PESA, bank and savings SMS <strong>on your phone</strong> to sort your money. Your payments <strong>never leave your phone</strong> unless you choose one of the optional extras below. The maker of Chenji never receives your data.</p>
+<h2>1. Who makes Chenji</h2>
+<p>Chenji is made by <strong>Fanuel Adino</strong>, an independent developer in Nairobi, Kenya. Contact: <a class="link" href="https://github.com/fanueladino">github.com/fanueladino</a>.</p>
+<p>Because Chenji keeps everything on your phone, its maker does not collect, hold or see your personal data. For everything inside the app, <strong>you</strong> are in control.</p>
+<h2>2. What Chenji uses, and why (DPA s.29(b)–(c))</h2>
+<div class="legal-table"><table><thead><tr><th>Data</th><th>Where it comes from</th><th>Why Chenji uses it</th><th>Where it stays</th></tr></thead><tbody><tr><td>Money SMS (M-PESA, M-Shwari, Ziidi, bank, SACCO and insurer messages): amounts, fees, balances, names and account numbers of who you paid or who paid you, dates, M-PESA codes</td><td>Your phone's SMS inbox, with your permission</td><td>To list, sort and total your spending, income, savings and transfers</td><td>This phone only</td></tr><tr><td>What you tell Chenji: your first name, payday, budget, categories you pick, savings plans, promises, your PIN (stored only as a scrambled hash)</td><td>You</td><td>To personalise sorting, budgets, reminders and the app lock</td><td>This phone only</td></tr><tr><td>Other SMS</td><td>Your inbox</td><td><strong>Not used.</strong> Chenji skips any message that isn't from a money sender, except to warn you if a message pretends to be M-PESA</td><td>Not stored</td></tr></tbody></table></div>
+<p>Chenji makes <strong>no automated decisions</strong> about you that have legal or similarly significant effects. Sorting a payment into a category is a suggestion you can always change.</p>
+<h2>3. Optional extras: each one only if you turn it on (DPA s.32; General Regulations reg 4)</h2>
+<ol><li><strong>Weekly business-list update.</strong> Chenji downloads the latest public list of Kenyan businesses from GitHub (a US service). <strong>Nothing about you or your payments is sent.</strong> GitHub, like any website, can see your phone's internet address when it downloads. Switch it off in Settings → Privacy.</li><li><strong>Ask AI with Claude.</strong> If you add your own Claude key and tap Send, the exact text you see first (totals by category, never names; people become "Person 1") goes to Anthropic in the USA. This is a transfer outside Kenya, and you agree to it each time you tap Send. The on-phone AI option sends nothing.</li><li><strong>Android backup.</strong> If backup is on in your phone's settings, Android copies Chenji's data to <strong>your own</strong> Google account, end-to-end encrypted with your screen lock. Chenji turns this off when your phone has no screen lock. You can switch backup off in your phone's Google settings.</li></ol>
+<p>You can withdraw any of these at any time, and Chenji keeps working without them. Withdrawing doesn't undo what already happened.</p>
+<h2>4. Who else gets your data (DPA s.29(d))</h2>
+<p>No one, unless you turn on an extra above. Chenji has no ads, no analytics, no trackers and no account, and nothing is sold.</p>
+<h2>5. How your data is protected (DPA s.29(f), s.41)</h2>
+<ul><li>Everything is stored in Chenji's private storage, which Android encrypts with your screen lock.</li><li>App lock with a PIN and fingerprint or face. The PIN is kept only as a salted hash.</li><li>No screenshots, screen recording or previews in Recent apps. Notifications show only "Chenji" on the lock screen.</li><li>Encrypted (HTTPS) connections only. The business list must carry a digital signature, or Chenji ignores it.</li><li>No logs of your messages or amounts.</li></ul>
+<h2>6. How long it's kept (DPA s.39)</h2>
+<p>Until you delete it. Chenji only reads messages from the start date you choose. Uninstalling Chenji, or <strong>Settings → Your data → Delete all my data</strong>, removes everything Chenji stored. Your SMS inbox itself is never changed.</p>
+<h2>7. Your rights (DPA s.26, s.38, s.40)</h2>
+<p>Because your data is on your phone, you can use your rights yourself, straight away and free of charge:</p>
+<ul><li><strong>Be informed:</strong> this notice.</li><li><strong>Access and portability:</strong> Settings → Your data → <strong>Export my data</strong> gives a CSV file of everything.</li><li><strong>Correction:</strong> change any category, amount label, plan or setting in the app.</li><li><strong>Deletion:</strong> <strong>Delete all my data</strong>, or uninstall.</li><li><strong>Object or restrict:</strong> switch off any optional extra, or the SMS permission (Chenji then stops reading).</li><li><strong>Complain:</strong> to the Office of the Data Protection Commissioner (<a class="link" href="https://www.odpc.go.ke">odpc.go.ke</a>).</li></ul>
+<h2>8. Is giving data required? (DPA s.29(g)–(h))</h2>
+<p>It's voluntary. Without SMS permission Chenji can't sort your payments; everything else still opens. No law requires you to use Chenji.</p>
+<h2>9. Children (DPA s.33)</h2>
+<p>Chenji is for people aged <strong>18 or over</strong>. Under 18, a parent or guardian must agree and set it up with you.</p>
+<h2>10. Changes</h2>
+<p>If this notice changes in a way that affects you, Chenji shows the new version and asks again before continuing.</p>
+</div></main>
+<footer><div class="wrap">&copy; 2026 Chenji · Not affiliated with Safaricom, M-PESA or any bank · Not financial advice · <a href="privacy.html">Privacy notice</a> · <a href="terms.html">Terms of use</a></div></footer>
+</body>
+</html>
